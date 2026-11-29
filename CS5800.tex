@@ -1,0 +1,281 @@
+
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false,printfolios=true}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\raggedbottom
+\setlength{\intextsep}{6pt}
+\setlength{\textfloatsep}{6pt}
+\setlength{\floatsep}{6pt}
+
+\title{Graph Coloring: Comparing Algorithms for U.S. County Maps}
+\author{Chris Teh, Hong Yang, Read Langworthy, Jonathon Burroughs}
+\affiliation{
+    \institution{Northeastern University, CS 5800 Algorithms}
+    \city{}
+    \country{}
+}
+
+\begin{document}
+\maketitle
+
+% --------------------------------------------------
+\section{Real-World Applications \& Background}
+% --------------------------------------------------
+
+Graph coloring assigns a color to every vertex so that adjacent
+vertices have different colors. Colors represent scarce shared
+resources and edges represent conflicts, as in exam scheduling,
+cellular frequency assignment, and compiler register allocation.
+We study map coloring, where regions become vertices and
+neighboring regions are connected by edges \cite{lewis}.
+
+The Four Color Theorem guarantees a four-coloring for planar
+graphs \cite{gonthier,four}. However, counties may consist of
+disconnected regions, and Census adjacency includes point
+contacts \cite{census}. Consequently, the county graph need
+not be planar and four colors are not guaranteed to suffice.
+
+We compare runtime and color count for four greedy NetworkX
+strategies \cite{nx} and two exact methods on individual state
+graphs, the contiguous U.S. county graph (US48), and larger
+synthetic planar graphs.
+
+% --------------------------------------------------
+\section{Approaches}
+% --------------------------------------------------
+
+The greedy methods assign each vertex the lowest available
+color but differ in their coloring order.
+
+\textbf{Largest-First} is one of the simplest greedy algorithms
+to implement and one of the fastest to run. It sorts the nodes
+by degree, highest to lowest, then assigns each node the
+lowest-numbered color not used by its colored neighbors.
+The algorithm runs in $O(n\log n+m)$ time but does not
+guarantee an optimal coloring.
+
+\textbf{Smallest-Last} also determines its order from vertex
+degrees. It repeatedly removes the vertex with the smallest
+degree in the remaining graph and updates its neighbors'
+degrees. Once every vertex is removed, the removal order is
+reversed to give the coloring order, and each vertex receives
+the lowest-numbered color not used by its colored neighbors.
+Reversing the order ensures that each vertex has at most as
+many previously colored neighbors as its degree when removed,
+which helps limit the colors needed. When several vertices tie
+for the smallest degree, how the tie is resolved can change
+the coloring order and the final number of colors.
+
+\textbf{DSATUR} determines the coloring order based on a node's
+degree of saturation: the number of distinct colors used by
+its neighbors. Each time a node is colored, its color is added
+to a set kept for each of its neighbors. The next node colored
+is the one with the largest saturation, with degree as the
+tiebreaker. Because saturation must be updated throughout the
+algorithm, it was considerably slower than Largest-First and
+Smallest-Last in our experiments.
+
+\textbf{Independent Set} colors one group of nodes at a time.
+No two nodes in an independent set are adjacent, so they can
+all share a color. NetworkX builds each set by repeatedly
+picking the node with the fewest remaining neighbors, then
+removing it and its neighbors from consideration for the
+current set. When no more nodes fit, the set receives one
+color, and the process repeats on the remaining uncolored
+nodes. Recomputing subgraphs each round makes it the slowest
+greedy approach tested.
+
+\textbf{Exact methods} test feasibility for a color budget $k$.
+Backtracking colors vertices in DSATUR order and undoes choices
+when no legal color remains. SAT encoding uses Boolean variables
+for vertex--color pairs and constraints requiring a color for
+every vertex and forbidding adjacent vertices from sharing a
+color. Increasing $k$ after proving infeasibility establishes
+the minimum feasible color count, provided the search starts
+from a valid lower bound.
+
+% --------------------------------------------------
+\section{Algorithm Performance \& Analysis}
+% --------------------------------------------------
+
+\textbf{Full-Map Performance.}
+Table~\ref{tab:performance} summarizes the full-map results.
+
+\begin{table}[H]
+    \centering
+    \caption{Results on US48 ($n=3,109$, $m=9,230$,
+    $\chi=5$), ordered by runtime.}
+    \label{tab:performance}
+
+    \small
+    \setlength{\tabcolsep}{3pt}
+
+    \resizebox{\columnwidth}{!}{
+        \begin{tabular}{lccc}
+            \toprule
+            Algorithm & Colors & Time (s) & Big-O \\
+            \midrule
+            Largest-First
+                & 7 & 0.0018 & $O(n\log n+m)$ \\
+            Smallest-Last
+                & 5 & 0.0125 & $O(n+m)$ \\
+            CP-SAT
+                & 5 & 0.0328 & $O(2^{nk})$ \\
+            DSATUR
+                & 6 & 2.52 & $O((n+m)\log n)$ \\
+            Backtracking
+                & 5 & 2.76 & $O(k^n)$ \\
+            Independent Set
+                & 6 & 5.57 & $O(n^2)$ \\
+            \bottomrule
+        \end{tabular}
+    }
+\end{table}
+
+Largest-First was fastest but used seven colors.
+Smallest-Last was the only greedy method to reach the reported
+optimum of five, taking just 10.7 ms longer. DSATUR and
+Independent Set each used six colors and took several seconds.
+SAT encoding achieved five colors in 32.8 ms, compared with
+2.76 s for backtracking.
+
+\textbf{Scalability.}
+Figure~\ref{fig:runtime} compares the runtime of each
+algorithm across individual state county graphs.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{ScalabilityRuntimeMS.png}
+    \caption{Median runtime across state county graphs.
+    Both axes use logarithmic scales.}
+    \label{fig:runtime}
+\end{figure}
+
+The updated county experiments report roughly 15--20$\times$
+runtime growth for Largest-First, Smallest-Last and SAT
+encoding from the largest state graph to US48, compared with
+150--180$\times$ for DSATUR and Independent Set. Backtracking
+exhibited a Missouri outlier of approximately 0.7 s for
+115 vertices.
+
+\textbf{Large-Scale Performance.}
+We tested triangular lattices and Delaunay triangulations
+with 10,000--50,000 vertices to evaluate scalability beyond
+county maps. Figure~\ref{fig:synthetic} compares the runtime
+of each algorithm as graph size increases.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{LinearRuntimes.png}
+    \caption{Runtime comparison on county and synthetic
+    planar graphs. Cross markers indicate runs that
+    reached the time limit.}
+    \label{fig:synthetic}
+\end{figure}
+
+Largest-First, Smallest-Last, and SAT encoding remained
+the fastest methods, each completing the largest graphs
+within seven seconds, although SAT encoding was more
+sensitive to graph structure. DSATUR and Independent Set exhibited approximately
+quadratic runtime growth, requiring nearly 30 minutes
+or reaching the time limit at 50,000 vertices.
+Backtracking reached its 10-minute time limit on all
+three Delaunay graphs and the largest triangular lattice.
+These results highlight the scalability advantages of
+Largest-First and Smallest-Last.
+
+\textbf{State-Level Performance Comparison.}
+Figure~\ref{fig:master} provides a detailed comparison
+of graph size, runtime, and coloring quality across
+individual state graphs and US48.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{IndividualStateAlgo.png}
+    \caption{Comparison of graph size, runtime, and
+    number of colors used across county graphs.}
+    \label{fig:master}
+\end{figure}
+
+The left panel displays the number of vertices and
+edges in each graph, while the middle panel compares
+algorithm runtimes on a logarithmic scale. The right
+panel displays the number of colors used by each
+algorithm, with darker shading indicating a greater
+deviation from the optimal number of colors.
+The figure also includes three additional NetworkX
+strategies: Random Sequential, Connected Sequential
+BFS, and Connected Sequential DFS.
+
+\textbf{Coloring Quality.}
+Figure~\ref{fig:quality} summarizes how frequently each
+greedy algorithm achieves an optimal coloring across
+the tested state graphs. Coloring quality is measured
+by comparing the number of colors used by each
+algorithm to the chromatic number of each graph.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{ColoringQuality.png}
+    \caption{Coloring quality of greedy algorithms relative
+    to the optimal number of colors across state graphs.}
+    \label{fig:quality}
+\end{figure}
+
+Smallest-Last achieved an optimal coloring on approximately
+96\% of the tested state graphs, followed by DSATUR (81\%),
+Largest-First (37\%), and Independent Set (19\%).
+Smallest-Last used only one additional color on the
+remaining graphs. Although Largest-First was the fastest
+algorithm, it frequently required additional colors.
+These results demonstrate the trade-off between runtime
+and coloring quality.
+
+% --------------------------------------------------
+\section{Recommendations}
+% --------------------------------------------------
+
+We recommend Largest-First when speed and ease of
+implementation are the primary concerns. Smallest-Last
+provides the best balance of runtime and color count among
+the tested greedy methods, achieving the reported optimum
+on US48 with modest additional runtime and producing optimal
+colorings on approximately 96\% of the tested state graphs.
+It is our practical default for county map coloring.
+
+When proven optimality is required, SAT encoding is preferable
+in our experiments, provided the solver completes the necessary
+feasibility and infeasibility checks. Unlike the greedy
+methods, it requires an external solver.
+
+% --------------------------------------------------
+% References
+% --------------------------------------------------
+
+\begin{thebibliography}{5}
+
+\bibitem{lewis}
+R. Lewis. Graph Colouring: A Visual Tour.
+arXiv:2602.18246, 2026.
+
+\bibitem{gonthier}
+G. Gonthier. Formal Proof---The Four-Color Theorem.
+Notices AMS 55(11), 1382--1393, 2008.
+
+\bibitem{nx}
+NetworkX Developers. Greedy coloring source code.
+\url{https://networkx.org/documentation/stable/_modules/networkx/algorithms/coloring/greedy_coloring.html}.
+
+\bibitem{four}
+N. Robertson et al. The Four-Colour Theorem.
+J. Combin. Theory B 70, 2--44, 1997.
+
+\bibitem{census}
+U.S. Census Bureau. 2026 County Adjacency File.
+\url{https://www2.census.gov/geo/docs/reference/county_adjacency/county_adjacency2026.txt}.
+
+\end{thebibliography}
+\end{document}
