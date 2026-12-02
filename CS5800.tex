@@ -75,8 +75,9 @@ degree of saturation: the number of distinct colors used by
 its neighbors. Each time a node is colored, its color is added
 to a set kept for each of its neighbors. The next node colored
 is the one with the largest saturation, with degree as the
-tiebreaker. Because saturation must be updated throughout the
-algorithm, it was considerably slower than Largest-First and
+tiebreaker. Because NetworkX rebuilds saturation from every
+colored node at each step, it runs in $O((n+m)n)$ time and
+was considerably slower than Largest-First and
 Smallest-Last in our experiments.
 
 \textbf{Independent Set} colors one group at a time. NetworkX
