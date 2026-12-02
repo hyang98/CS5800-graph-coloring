@@ -13,7 +13,7 @@ Data
 
 Run from the repo root:
     .venv/bin/python -I figure_scripts/make_figure3.py
-Writes Figure3_algorithms_by_state_48DC.png next to CS5800.tex.
+Writes algorithms_by_state_48DC.png next to CS5800.tex.
 """
 import csv
 from pathlib import Path
@@ -25,7 +25,7 @@ from matplotlib.ticker import FixedLocator, NullLocator
 HERE = Path(__file__).parent
 DATA = HERE / "data" / "colorings.csv"
 ADJ = HERE.parent / "read_folder" / "data" / "county_adjacency_cleanedRL.txt"
-OUT = HERE.parent / "Figure3_algorithms_by_state_48DC.png"
+OUT = HERE.parent / "algorithms_by_state_48DC.png"
 
 EXCLUDE = {"AK", "HI", "PR"}
 # csv name -> (legend label, color, marker); colors and markers match Chris's figure

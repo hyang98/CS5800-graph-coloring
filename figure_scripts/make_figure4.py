@@ -6,7 +6,7 @@ the same map set as Figure 1 (AK, HI and PR are dropped).
 
 Run from the repo root:
     .venv/bin/python -I figure_scripts/make_figure4.py
-Writes Figure4_coloring_quality_48DC.png next to CS5800.tex.
+Writes coloring_quality_48DC.png next to CS5800.tex.
 """
 import csv
 from collections import Counter
@@ -17,7 +17,7 @@ from matplotlib.ticker import PercentFormatter
 
 HERE = Path(__file__).parent
 DATA = HERE / "data" / "colorings.csv"
-OUT = HERE.parent / "Figure4_coloring_quality_48DC.png"
+OUT = HERE.parent / "coloring_quality_48DC.png"
 
 EXCLUDE = {"AK", "HI", "PR"}
 

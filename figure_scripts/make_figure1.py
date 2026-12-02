@@ -7,7 +7,7 @@ states plus DC (AK, HI and PR are dropped).
 
 Run from the repo root:
     .venv/bin/python figure_scripts/make_figure1.py
-Writes Figure1_runtime_vs_counties_48DC.png next to CS5800.tex.
+Writes runtime_vs_counties_48DC.png next to CS5800.tex.
 """
 import csv
 from pathlib import Path
@@ -17,7 +17,7 @@ from matplotlib.ticker import FixedLocator, FixedFormatter
 
 HERE = Path(__file__).parent
 DATA = HERE / "data" / "colorings.csv"
-OUT = HERE.parent / "Figure1_runtime_vs_counties_48DC.png"
+OUT = HERE.parent / "runtime_vs_counties_48DC.png"
 
 EXCLUDE = {"AK", "HI", "PR"}
 
