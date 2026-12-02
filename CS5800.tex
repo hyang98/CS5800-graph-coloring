@@ -159,10 +159,12 @@ algorithm across individual state county graphs.
     \label{fig:runtime}
 \end{figure}
 
-The updated county experiments report roughly 15--20$\times$
-runtime growth for Largest-First, Smallest-Last and SAT
-encoding from the largest state graph to US48, compared with
-150--180$\times$ for DSATUR and Independent Set. Backtracking
+US48 has 12.2$\times$ as many vertices as the largest state
+graph (Texas, 254 counties), so linear growth predicts about
+12$\times$ and quadratic about 150$\times$. Runtime grew about
+13--14$\times$ for Largest-First, Smallest-Last and SAT
+encoding, compared with 141--149$\times$ for DSATUR,
+Independent Set, and Backtracking. Backtracking
 exhibited a Missouri outlier of approximately 0.7 s for
 115 vertices.
 
