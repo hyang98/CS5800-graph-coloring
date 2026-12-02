@@ -163,9 +163,9 @@ graph (Texas, 254 counties), so linear growth predicts about
 encoding, compared with 141--149$\times$ for DSATUR,
 Independent Set, and Backtracking. Backtracking
 exhibited a Missouri outlier of approximately 0.7 s for
-115 vertices: Missouri needs four colors but has no four
-mutually adjacent counties, so backtracking must exhaustively
-rule out three colors.
+115 vertices. Backtracking's cost depends heavily on vertex
+order, whereas SAT encoding found Missouri's optimal
+four-coloring in 1.4 ms.
 
 \textbf{Large-Scale Performance.}
 We tested triangular lattices and Delaunay triangulations
