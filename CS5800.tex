@@ -89,7 +89,7 @@ greedy approach tested.
 
 \textbf{Exact methods} test feasibility for a color budget $k$.
 Backtracking colors vertices in DSATUR order and undoes choices
-when no legal color remains. SAT encoding uses Boolean variables
+when no legal color remains. SAT encoding \cite{pysat} uses Boolean variables
 for vertex--color pairs and constraints requiring a color for
 every vertex and forbidding adjacent vertices from sharing a
 color. Increasing $k$ after proving infeasibility establishes
@@ -242,7 +242,7 @@ It is our practical default for county map coloring.
 When proven optimality is required, SAT encoding is preferable
 in our experiments, provided the solver completes the necessary
 feasibility and infeasibility checks. Unlike the greedy
-methods, it requires an external solver: \textbf{p\textit{ython-sat 1.9.dev17.}}
+methods, it requires an external solver (PySAT~\cite{pysat}, version 1.9.dev17).
 
 % --------------------------------------------------
 % References
@@ -269,6 +269,10 @@ J. Combin. Theory B 70, 2--44, 1997.
 \bibitem{census}
 U.S. Census Bureau. 2026 County Adjacency File.
 \url{https://www2.census.gov/geo/docs/reference/county_adjacency/county_adjacency2026.txt}.
+
+\bibitem{pysat}
+A. Ignatiev, A. Morgado, J. Marques-Silva. PySAT: A Python Toolkit
+for Prototyping with SAT Oracles. SAT 2018, 428--437.
 
 \end{thebibliography}
 \end{document}
