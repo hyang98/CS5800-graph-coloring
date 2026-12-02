@@ -217,19 +217,21 @@ Figure~\ref{fig:quality} summarizes how frequently each
 greedy algorithm achieves an optimal coloring across
 the tested state graphs. Coloring quality is measured
 by comparing the number of colors used by each
-algorithm to the chromatic number of each graph.
+algorithm to the chromatic number of each graph, which
+Backtracking and SAT encoding agreed on for every state map.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\columnwidth]{ColoringQuality.png}
+    \includegraphics[width=\columnwidth]{Figure4_coloring_quality_48DC.png}
     \caption{Coloring quality of greedy algorithms relative
-    to the optimal number of colors across state graphs.}
+    to the optimal number of colors across the county graphs
+    of the 48 contiguous states and DC.}
     \label{fig:quality}
 \end{figure}
 
 Smallest-Last achieved an optimal coloring on approximately
-96\% of the tested state graphs, followed by DSATUR (81\%),
-Largest-First (37\%), and Independent Set (19\%).
+96\% of the tested state graphs, followed by DSATUR (80\%),
+Largest-First (35\%), and Independent Set (18\%).
 Smallest-Last used only one additional color on the
 remaining graphs. Although Largest-First was the fastest
 algorithm, it frequently required additional colors.
