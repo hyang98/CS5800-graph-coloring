@@ -90,7 +90,7 @@ it the slowest greedy method tested.
 
 \textbf{Exact methods} test feasibility for a color budget $k$.
 Backtracking colors vertices in DSATUR order and undoes choices
-when no legal color remains. SAT encoding \cite{pysat} uses Boolean variables
+when no legal color remains. SAT encoding (PySAT's Glucose 4 solver \cite{pysat}) uses Boolean variables
 for vertex--color pairs and constraints requiring a color for
 every vertex and forbidding adjacent vertices from sharing a
 color. Increasing $k$ after proving infeasibility establishes
