@@ -79,15 +79,12 @@ tiebreaker. Because saturation must be updated throughout the
 algorithm, it was considerably slower than Largest-First and
 Smallest-Last in our experiments.
 
-\textbf{Independent Set} colors one group of nodes at a time.
-No two nodes in an independent set are adjacent, so they can
-all share a color. NetworkX builds each set by repeatedly
-picking the node with the fewest remaining neighbors, then
-removing it and its neighbors from consideration for the
-current set. When no more nodes fit, the set receives one
-color, and the process repeats on the remaining uncolored
-nodes. Recomputing subgraphs each round makes it the slowest
-greedy approach tested.
+\textbf{Independent Set} colors one group at a time. NetworkX
+builds a set of non-adjacent nodes by repeatedly picking the
+node with the fewest remaining neighbors and removing it and
+its neighbors. The whole set gets one color, and the process
+repeats on what's left. Rebuilding subgraphs each round makes
+it the slowest greedy method tested.
 
 \textbf{Exact methods} test feasibility for a color budget $k$.
 Backtracking colors vertices in DSATUR order and undoes choices
