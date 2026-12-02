@@ -93,8 +93,8 @@ when no legal color remains. SAT encoding \cite{pysat} uses Boolean variables
 for vertex--color pairs and constraints requiring a color for
 every vertex and forbidding adjacent vertices from sharing a
 color. Increasing $k$ after proving infeasibility establishes
-the minimum feasible color count, provided the search starts
-from a valid lower bound.
+the minimum feasible color count, starting from the size of
+the largest clique, a valid lower bound.
 
 % --------------------------------------------------
 \section{Algorithm Performance \& Analysis}
@@ -138,6 +138,9 @@ Largest-First was fastest but used seven colors.
 Smallest-Last was the only greedy method to reach the reported
 optimum of five, taking just 10.7 ms longer. DSATUR and
 Independent Set each used six colors and took several seconds.
+The optimum is exactly five: five Florida counties (Hendry,
+Glades, Okeechobee, Martin, and Palm Beach) are mutually
+adjacent, forming a $K_5$ that requires five colors.
 SAT encoding achieved five colors in 32.8 ms, compared with
 2.76 s for backtracking.
 
