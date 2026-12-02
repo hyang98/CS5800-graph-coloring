@@ -186,6 +186,22 @@ three Delaunay graphs and the largest triangular lattice.
 These results highlight the scalability advantages of
 Largest-First and Smallest-Last.
 
+\textbf{State-Level Performance Comparison.}
+Figure~\ref{fig:master} provides a detailed comparison
+of graph size, runtime, and coloring quality across
+individual state graphs and US48.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{algorithms_by_state.png}
+    \caption{Comparison of graph size and runtime on a logarithmic scale used across county graphs.}
+    \label{fig:master}
+\end{figure}
+
+The left panel displays the number of vertices and
+edges in each graph. The right panel compares
+algorithm runtime on a logarithmic scale. 
+
 \textbf{Coloring Quality.}
 Figure~\ref{fig:quality} summarizes how frequently each
 greedy algorithm achieves an optimal coloring across
